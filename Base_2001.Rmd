@@ -1,0 +1,12 @@
+---
+title: "Base 2001"
+output: html_document
+date: "2026-06-02"
+---
+```{r}
+setwd("C:/Users/user/Desktop/Universidad/2026-1/ESTADÍSITICA PARA EL ANÁLISIS POLÍTICO 2/SEMANA 11")
+library(rio)
+E2001=import("EG2001_Resultados_Congresal.xlsx")
+head(E2001)
+```
+
