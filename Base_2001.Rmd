@@ -4,9 +4,40 @@ output: html_document
 date: "2026-06-02"
 ---
 ```{r}
-setwd("C:/Users/user/Desktop/Universidad/2026-1/ESTADÍSITICA PARA EL ANÁLISIS POLÍTICO 2/SEMANA 11")
+setwd("C:/Users/user/Desktop/Universidad/2026-1/ESTADÍSITICA PARA EL ANÁLISIS POLÍTICO 2/SEMANA 11/Base_2001")
 library(rio)
 E2001=import("EG2001_Resultados_Congresal.xlsx")
 head(E2001)
+library(tidyverse)
+library(stringi)
+```
+```{r}
+str(E2001)
+```
+```{r}
+names(E2001) <- names(E2001) %>%
+  stri_trans_general("Latin-ASCII") %>%  # elimina tildes
+  tolower() %>%                          # minúsculas
+  trimws() %>%                           # elimina espacios al inicio/final
+  gsub("\\s+", "_", .)                   # reemplaza espacios por _
+```
+
+```{r}
+E2001_limpio <- E2001 %>%
+  filter(!organizacion_politica %in% c("VOTOS EN BLANCO", "VOTOS NULOS")) #limpiar la base de datos, eliminando los votos en blanco y nulos
+```
+
+```{r}
+NEP_distrito2001 <- E2001_limpio %>%
+  group_by(distrito_electoral) %>%
+  mutate(
+    p = votos / sum(votos)
+  ) %>%
+  summarise(
+    NEP2001 = 1 / sum(p^2),
+    .groups = "drop"
+  ) %>%
+  arrange(desc(NEP2001))
+  head(NEP_distrito2001)
 ```
 
